@@ -16,6 +16,7 @@ import com.faskn.app.weatherapp.ui.search.result.SearchResultAdapter
 import com.faskn.app.weatherapp.utils.extensions.hideKeyboard
 import com.faskn.app.weatherapp.utils.extensions.observeWith
 import com.faskn.app.weatherapp.utils.extensions.tryCatch
+import com.faskn.app.weatherapp.widget.WeatherWidgetProvider
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -89,6 +90,10 @@ class SearchFragment : BaseFragment<SearchViewModel, FragmentSearchBinding>(
                                 binding.searchView.hideKeyboard((activity as MainActivity))
                             }
                         )
+
+                        context?.applicationContext?.let {
+                            WeatherWidgetProvider.requestUpdate(it)
+                        }
 
                         findNavController().navigate(
                             R.id.action_searchFragment_to_dashboardFragment

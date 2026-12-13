@@ -48,6 +48,11 @@ Weatherapp is a simple weather forecast app, which uses the [OpenWeatherMap](htt
 <li><a href="https://github.com/mockk/mockk">Mockk</a></li>
 <li><a href="https://github.com/google/truth">Truth</a></li>
 
+## Home screen widget 🏠
+
+The app ships a home screen widget that shows the current weather of the selected city. Add it
+from the launcher with a long press on the home screen → **Widgets** → **Weatherapp**.
+
 ## Architecture
 The app uses MVVM [Model-View-ViewModel] architecture to have a unidirectional flow of data, separation of concern, testability, and a lot more.
 

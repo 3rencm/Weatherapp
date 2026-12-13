@@ -20,4 +20,11 @@
     <string name="see_on_github">See on Github</string>
     <string name="dismiss">Dismiss</string>
     <string name="unexpected_exception" />
+
+    <string name="widget_description">Current weather of your city, right on your home screen</string>
+    <string name="widget_no_city">Open the app to pick a city</string>
+    <string name="widget_error">Could not update the weather</string>
+    <string name="widget_refresh">Refresh</string>
+    <string name="widget_weather_icon">Weather icon</string>
+    <string name="widget_updated">Updated %1$s</string>
 </resources>

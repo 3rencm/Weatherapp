@@ -51,3 +51,17 @@ the APK can be installed directly.
 repository. It still works for both the forecast and the geocoding endpoints, but it is a public
 key with a public quota. For a fork of your own, create a key at
 <https://home.openweathermap.org/api_keys> and replace it there.
+
+## Home screen widget
+
+`WeatherWidgetProvider` adds a home screen widget that shows the current weather of the selected
+city: city name, temperature, the weather icon and the time of the last update.
+
+* Add it from the launcher: long press the home screen → **Widgets** → **Weatherapp**.
+* It reads the city that was selected in the app, so open the app and pick a city at least once.
+* It refreshes every 30 minutes, when the user taps the refresh button in the widget and right
+  after a new city is selected in the app.
+* Tapping the widget opens the app.
+
+The widget is a plain `AppWidgetProvider` with `RemoteViews`, so it works with the toolchain of
+this project (AGP 4.2 / API 30) and does not need Glance or a newer compile SDK.
