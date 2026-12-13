@@ -1,5 +1,11 @@
 # Fix notes
 
+> **This fork was fixed with AI assistance.** The diagnosis, the code changes and the home screen
+> widget in this repository were produced by an AI coding agent (MiniMax Code), not by hand. The
+> original project is [furkanaskin/Weatherapp](https://github.com/furkanaskin/Weatherapp) by
+> Furkan Aşkın, which is licensed under the MIT license and remains the upstream project. Review
+> the diff before you use it.
+
 The app did not work anymore. There were two independent problems.
 
 ## 1. The city search was dead (Algolia Places was shut down)

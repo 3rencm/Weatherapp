@@ -9,6 +9,11 @@
 # Weatherapp
 ![appicon](https://user-images.githubusercontent.com/22769589/68296145-f7305d80-00a4-11ea-9cbe-24b18222bfa9.png)
 
+> **Fork notice:** this fork was repaired and extended with the help of an AI coding agent
+> (MiniMax Code). See [FIX_NOTES.md](FIX_NOTES.md) for what was changed and why. The original
+> project by Furkan Aşkın is [furkanaskin/Weatherapp](https://github.com/furkanaskin/Weatherapp)
+> and is MIT licensed.
+
 Weatherapp is a simple weather forecast app, which uses the [OpenWeatherMap](https://openweathermap.org/forecast5) APIs to fetch 5 day / 3 hour forecast data and to look up cities and their coordinates. The main goal of this app is to be a sample of how to build an high quality Android application that uses the Architecture components, Hilt etc. in Kotlin.
 
 <h2 id="Outputs">Outputs</h2>
