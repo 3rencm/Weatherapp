@@ -3,7 +3,7 @@ package com.faskn.app.weatherapp.domain.datasource.searchCities
 import androidx.lifecycle.LiveData
 import com.faskn.app.weatherapp.db.dao.CitiesForSearchDao
 import com.faskn.app.weatherapp.db.entity.CitiesForSearchEntity
-import com.faskn.app.weatherapp.domain.model.SearchResponse
+import com.faskn.app.weatherapp.domain.model.GeoLocation
 import javax.inject.Inject
 
 /**
@@ -18,9 +18,9 @@ class SearchCitiesLocalDataSource @Inject constructor(
         cityName
     )
 
-    fun insertCities(response: SearchResponse) {
-        response.hits
-            ?.map { CitiesForSearchEntity(it) }
-            ?.let { citiesForSearchDao.insertCities(it) }
+    fun insertCities(locations: List<GeoLocation>) {
+        locations.mapIndexed { index, location ->
+            CitiesForSearchEntity(location, index)
+        }.let { citiesForSearchDao.insertCities(it) }
     }
 }

@@ -3,7 +3,7 @@ package com.faskn.app.weatherapp.db.entity
 import android.os.Parcelable
 import android.text.SpannableString
 import androidx.room.*
-import com.faskn.app.weatherapp.domain.model.HitsItem
+import com.faskn.app.weatherapp.domain.model.GeoLocation
 import com.faskn.app.weatherapp.utils.extensions.bold
 import com.faskn.app.weatherapp.utils.extensions.italic
 import com.faskn.app.weatherapp.utils.extensions.plus
@@ -30,22 +30,26 @@ data class CitiesForSearchEntity(
     val id: String
 ) : Parcelable {
     @Ignore
-    constructor(hitsItem: HitsItem?) : this(
-        country = hitsItem?.country,
-        importance = hitsItem?.importance,
-        administrative = hitsItem?.administrative?.first(),
-        coord = CoordEntity(hitsItem?.geoloc),
-        name = hitsItem?.localeNames?.first(),
-        county = hitsItem?.county?.first(),
-        id = hitsItem?.objectID.toString()
+    constructor(location: GeoLocation?, importance: Int) : this(
+        country = location?.country,
+        importance = importance,
+        administrative = location?.state,
+        coord = CoordEntity(lon = location?.lon, lat = location?.lat),
+        name = location?.name,
+        county = location?.state,
+        id = "${location?.lat},${location?.lon}"
     )
 
     fun getFullName(): SpannableString {
         return spannable {
-            bold(name ?: "").plus(", ") +
-                bold(county ?: "").plus(", ") +
-                italic(administrative ?: "").plus(", ") +
-                italic(country ?: "")
+            listOfNotNull(
+                name?.takeIf { it.isNotBlank() }?.let { bold(it) },
+                county?.takeIf { it.isNotBlank() }?.let { bold(it) },
+                administrative?.takeIf { it.isNotBlank() }?.let { italic(it) },
+                country?.takeIf { it.isNotBlank() }?.let { italic(it) }
+            ).fold(SpannableString("")) { acc, part ->
+                if (acc.isEmpty()) part else acc.plus(", ").plus(part)
+            }
         }
     }
 }

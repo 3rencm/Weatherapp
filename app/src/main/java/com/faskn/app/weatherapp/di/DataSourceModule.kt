@@ -1,9 +1,9 @@
 package com.faskn.app.weatherapp.di
 
-import com.algolia.search.saas.places.PlacesClient
 import com.faskn.app.weatherapp.db.dao.CitiesForSearchDao
 import com.faskn.app.weatherapp.db.dao.CurrentWeatherDao
 import com.faskn.app.weatherapp.db.dao.ForecastDao
+import com.faskn.app.weatherapp.domain.GeoCodingAPI
 import com.faskn.app.weatherapp.domain.WeatherAppAPI
 import com.faskn.app.weatherapp.domain.datasource.currentWeather.CurrentWeatherLocalDataSource
 import com.faskn.app.weatherapp.domain.datasource.currentWeather.CurrentWeatherRemoteDataSource
@@ -11,7 +11,6 @@ import com.faskn.app.weatherapp.domain.datasource.forecast.ForecastLocalDataSour
 import com.faskn.app.weatherapp.domain.datasource.forecast.ForecastRemoteDataSource
 import com.faskn.app.weatherapp.domain.datasource.searchCities.SearchCitiesLocalDataSource
 import com.faskn.app.weatherapp.domain.datasource.searchCities.SearchCitiesRemoteDataSource
-import com.squareup.moshi.Moshi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -35,9 +34,8 @@ object DataSourceModule {
     @Provides
     @Singleton
     fun provideSearchCitiesRemoteDataSource(
-        client: PlacesClient,
-        moshi: Moshi,
-    ) = SearchCitiesRemoteDataSource(client, moshi)
+        api: GeoCodingAPI,
+    ) = SearchCitiesRemoteDataSource(api)
 
     @Provides
     @Singleton

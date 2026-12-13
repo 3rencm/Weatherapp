@@ -21,9 +21,8 @@ def BUILD_TIME = 'BUILD_TIME'
 
 
 repositories {
-    maven { url 'https://maven.fabric.io/public' }
     maven { url 'https://jitpack.io' }
-    maven { url 'https://maven.google.com' }
+    google()
     mavenCentral()
 }
 
@@ -92,11 +91,12 @@ android {
 }
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    // rxanimation and shadow are shipped as local aar files, because their
+    // original repositories (bintray/jcenter, fabric.io) are no longer online.
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
 
     // kotlin
     implementation Dependencies.kotlin
-    implementation Dependencies.kotlinReflect
 
     // android supports
     implementation Dependencies.supportv4
@@ -124,14 +124,12 @@ dependencies {
     implementation Dependencies.rxJava
     implementation Dependencies.rxKotlin
     implementation Dependencies.rxAndroid
-    implementation Dependencies.rxAnimations
 
     // network
     implementation Dependencies.retrofit
     implementation Dependencies.okHttp
     implementation Dependencies.moshi
     implementation Dependencies.moshiConverter
-    implementation Dependencies.moshiKotlin
     kapt Dependencies.moshiKapt
     implementation Dependencies.rxJavaAdapter
 
@@ -144,14 +142,8 @@ dependencies {
     implementation Dependencies.stethoUrlConnection
     implementation Dependencies.timber
 
-    // shadow view
-    implementation Dependencies.shadowView
-
     // date & time
     implementation Dependencies.threetenabp
-
-    // search
-    implementation Dependencies.algolia
 
     // test
     testImplementation Dependencies.junit

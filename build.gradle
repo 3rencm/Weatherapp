@@ -2,7 +2,6 @@
 
 buildscript {
     repositories {
-        jcenter()
         mavenCentral()
         google()
     }
@@ -19,10 +18,8 @@ buildscript {
 
 allprojects {
     repositories {
-        jcenter()
         google()
         mavenCentral()
-        maven { url 'https://maven.google.com' }
     }
 
     afterEvaluate {

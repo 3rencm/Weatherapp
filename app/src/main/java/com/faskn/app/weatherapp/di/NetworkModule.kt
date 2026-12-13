@@ -1,10 +1,10 @@
 package com.faskn.app.weatherapp.di
 
 import android.os.Environment
-import com.algolia.search.saas.places.PlacesClient
 import com.facebook.stetho.okhttp3.StethoInterceptor
 import com.faskn.app.weatherapp.core.Constants
 import com.faskn.app.weatherapp.domain.DefaultRequestInterceptor
+import com.faskn.app.weatherapp.domain.GeoCodingAPI
 import com.faskn.app.weatherapp.domain.WeatherAppAPI
 import com.squareup.moshi.Moshi
 import dagger.Module
@@ -40,28 +40,48 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(
-        moshi: Moshi,
+    fun provideOkHttpClient(
         okHttpClientBuilder: OkHttpClient.Builder,
         cache: Cache,
+    ): OkHttpClient = okHttpClientBuilder.cache(cache).build()
+
+    @Provides
+    @Singleton
+    @Named("weatherRetrofit")
+    fun provideRetrofit(
+        moshi: Moshi,
+        okHttpClient: OkHttpClient,
     ): Retrofit = Retrofit.Builder()
         .baseUrl(Constants.NetworkService.BASE_URL)
-        .client(okHttpClientBuilder.cache(cache).build())
+        .client(okHttpClient)
         .addConverterFactory(MoshiConverterFactory.create(moshi))
         .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
         .build()
 
     @Provides
     @Singleton
-    fun provideService(retrofit: Retrofit): WeatherAppAPI =
-        retrofit.create(WeatherAppAPI::class.java)
+    fun provideService(
+        @Named("weatherRetrofit")
+        retrofit: Retrofit
+    ): WeatherAppAPI = retrofit.create(WeatherAppAPI::class.java)
 
     @Provides
     @Singleton
-    fun providePlacesClient(): PlacesClient =
-        PlacesClient(
-            Constants.AlgoliaKeys.APPLICATION_ID,
-            Constants.AlgoliaKeys.SEARCH_API_KEY
-        )
+    @Named("geoRetrofit")
+    fun provideGeoRetrofit(
+        moshi: Moshi,
+        okHttpClient: OkHttpClient,
+    ): Retrofit = Retrofit.Builder()
+        .baseUrl(Constants.NetworkService.GEO_BASE_URL)
+        .client(okHttpClient)
+        .addConverterFactory(MoshiConverterFactory.create(moshi))
+        .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
+        .build()
 
+    @Provides
+    @Singleton
+    fun provideGeoCodingService(
+        @Named("geoRetrofit")
+        geoRetrofit: Retrofit
+    ): GeoCodingAPI = geoRetrofit.create(GeoCodingAPI::class.java)
 }

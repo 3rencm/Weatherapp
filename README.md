@@ -9,7 +9,7 @@
 # Weatherapp
 ![appicon](https://user-images.githubusercontent.com/22769589/68296145-f7305d80-00a4-11ea-9cbe-24b18222bfa9.png)
 
-Weatherapp is a simple weather forecast app, which uses some APIs to fetch 5 day / 3 hour forecast data from the [OpenWeatherMap](https://openweathermap.org/forecast5) and to fetch places,cities,counties,coords etc. from [Algolia Places](https://community.algolia.com/places/). The main goal of this app is to be a sample of how to build an high quality Android application that uses the Architecture components, Hilt etc. in Kotlin.
+Weatherapp is a simple weather forecast app, which uses the [OpenWeatherMap](https://openweathermap.org/forecast5) APIs to fetch 5 day / 3 hour forecast data and to look up cities and their coordinates. The main goal of this app is to be a sample of how to build an high quality Android application that uses the Architecture components, Hilt etc. in Kotlin.
 
 <h2 id="Outputs">Outputs</h2>
 <p><img height= "200" src="https://user-images.githubusercontent.com/22769589/68296813-82f6b980-00a6-11ea-80bc-7a0e36e6336f.gif" alt="Gif1" />
@@ -39,8 +39,10 @@ Weatherapp is a simple weather forecast app, which uses some APIs to fetch 5 day
 <li><a href="https://github.com/lopspower/RxAnimation">RxAnimation</a></li>
 <li><a href="https://github.com/JakeWharton/ThreeTenABP">ThreeTenABP</a></li>
 <li><a href="https://github.com/pinterest/ktlint">Ktlint</a></li>
-<li><a href="https://github.com/algolia/algoliasearch-client-android">Algolia Search API Client for Android</a></li>
 <li><a href="https://github.com/loopeer/shadow">Shadow</a></li>
+
+> **Note:** `RxAnimation` and `Shadow` are shipped as local `.aar` files in `app/libs`, because the
+> repositories they were published to (Bintray/JCenter and Fabric.io) are no longer online.
 
 ## Testing 🧪
 <li><a href="https://github.com/mockk/mockk">Mockk</a></li>

@@ -121,16 +121,14 @@ fun createSampleCurrentWeatherResponse(): CurrentWeatherResponse {
     )
 }
 
-fun generateSampleSearchCitiesResponse(): SearchResponse {
-    return SearchResponse(
-        listOf(
-            HitsItem(
-                "Turkey", null, isCity = true, isCountry = false,
-                administrative = listOf(
-                    "İstanbul"
-                ),
-                adminLevel = null, postcode = null, county = listOf("Beyoğlu"), geoloc = null, importance = null, objectID = "10", isSuburb = null, localeNames = null
-            )
+fun generateSampleSearchCitiesResponse(): List<GeoLocation> {
+    return listOf(
+        GeoLocation(
+            name = "Istanbul",
+            lat = 41.0082,
+            lon = 28.9784,
+            country = "TR",
+            state = null
         )
     )
 }

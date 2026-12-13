@@ -5,7 +5,7 @@ import com.faskn.app.weatherapp.core.Constants.NetworkService.RATE_LIMITER_TYPE
 import com.faskn.app.weatherapp.db.entity.CitiesForSearchEntity
 import com.faskn.app.weatherapp.domain.datasource.searchCities.SearchCitiesLocalDataSource
 import com.faskn.app.weatherapp.domain.datasource.searchCities.SearchCitiesRemoteDataSource
-import com.faskn.app.weatherapp.domain.model.SearchResponse
+import com.faskn.app.weatherapp.domain.model.GeoLocation
 import com.faskn.app.weatherapp.utils.domain.RateLimiter
 import com.faskn.app.weatherapp.utils.domain.Resource
 import io.reactivex.Single
@@ -24,8 +24,8 @@ class SearchCitiesRepository @Inject constructor(
     private val rateLimiter = RateLimiter<String>(1, TimeUnit.SECONDS)
 
     fun loadCitiesByCityName(cityName: String?): LiveData<Resource<List<CitiesForSearchEntity>>> {
-        return object : NetworkBoundResource<List<CitiesForSearchEntity>, SearchResponse>() {
-            override fun saveCallResult(item: SearchResponse) = searchCitiesLocalDataSource.insertCities(
+        return object : NetworkBoundResource<List<CitiesForSearchEntity>, List<GeoLocation>>() {
+            override fun saveCallResult(item: List<GeoLocation>) = searchCitiesLocalDataSource.insertCities(
                 item
             )
 
@@ -37,7 +37,7 @@ class SearchCitiesRepository @Inject constructor(
                 cityName
             )
 
-            override fun createCall(): Single<SearchResponse> = searchCitiesRemoteDataSource.getCityWithQuery(
+            override fun createCall(): Single<List<GeoLocation>> = searchCitiesRemoteDataSource.getCityWithQuery(
                 cityName
                     ?: ""
             )
